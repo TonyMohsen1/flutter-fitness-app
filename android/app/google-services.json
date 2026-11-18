@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "997591416861",
+    "project_id": "fittnessapp-5b4d0",
+    "storage_bucket": "fittnessapp-5b4d0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:997591416861:android:5e5907899bdf44925946f4",
+        "android_client_info": {
+          "package_name": "com.example.fittnessapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5XqJuCu2r8bJ7emP-era1HTY3qmMfh8g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
