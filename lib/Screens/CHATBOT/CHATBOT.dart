@@ -9,6 +9,11 @@ import 'package:intl/intl.dart' as intl;
 import '../ACTIVITIES/Activities_TABLE.dart';
 import '../TableCalendar/CalendarWithEvents.dart';
 
+// The GetCody API key is read at build time and never committed:
+//   flutter run --dart-define-from-file=env.json
+// env.json is gitignored; env.example.json shows the variable name.
+const String _codyApiKey = String.fromEnvironment('GETCODY_API_KEY');
+
 class BotResponse {
   final BotData? data;
 
@@ -108,7 +113,7 @@ class _ChatScreenState extends State<ChatScreen> {
     var url = 'https://getcody.ai/api/v1/bots';
     var headers = {
       'Authorization':
-          'Bearer YAylkwjSo8geDhJ8yX7cpEmBCTzyicr3uHj6r0jP0f7fb607', // Replace with your API key
+          'Bearer $_codyApiKey',
     };
 
     var response = await http.get(
@@ -162,6 +167,18 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Widget _buildBody() {
+    if (_codyApiKey.isEmpty) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24.0),
+          child: Text(
+            'The chatbot key is not set. Run the app with '
+            '--dart-define-from-file=env.json and put your GetCody key in that file.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
     return _botList.isNotEmpty
         ? Column(
             children: [
@@ -192,7 +209,7 @@ class _ChatScreenState extends State<ChatScreen> {
     var headers = {
       'Content-Type': 'application/json',
       'Authorization':
-          'Bearer YAylkwjSo8geDhJ8yX7cpEmBCTzyicr3uHj6r0jP0f7fb607', // Replace with your API key
+          'Bearer $_codyApiKey',
     };
     var body = {
       'name': 'MyConversation', // You can name your conversation
@@ -386,7 +403,7 @@ class _ChatScreenState extends State<ChatScreen> {
     var headers = {
       'Content-Type': 'application/json',
       'Authorization':
-          'Bearer YAylkwjSo8geDhJ8yX7cpEmBCTzyicr3uHj6r0jP0f7fb607', // Replace with your API key
+          'Bearer $_codyApiKey',
     };
     var body = {
       'content': message,
