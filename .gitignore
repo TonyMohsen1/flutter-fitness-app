@@ -41,3 +41,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local build-time config. Holds the GetCody API key, so it is never committed.
+# Copy env.example.json to env.json and fill in your own key.
+env.json

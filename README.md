@@ -26,6 +26,15 @@ flutter run
 
 The app needs a Firebase project. `lib/firebase_options.dart` and `android/app/google-services.json` point at the project it was built with, so replace both with your own (`flutterfire configure`) before running.
 
+The chat screen needs a GetCody API key. It is read at build time, so it never sits in the repository:
+
+```bash
+cp env.example.json env.json     # then put your key in env.json
+flutter run --dart-define-from-file=env.json
+```
+
+`env.json` is gitignored. Without it the rest of the app runs normally and the chat screen says the key is missing instead of calling the API.
+
 ## What was interesting
 
 - **Modelling activities by user and by day.** Each day is its own subcollection, so opening a day is one small read and building a week's score is a short fan-out, instead of downloading every activity and filtering in the client.
